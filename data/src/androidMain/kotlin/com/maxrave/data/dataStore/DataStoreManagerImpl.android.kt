@@ -23,3 +23,5 @@ actual fun createLocalDataStore(name: String): DataStore<Preferences> =
         corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
         produceFile = { getKoin().get<Context>().filesDir.resolve("datastore/$name.preferences_pb").absolutePath.toPath() },
     )
+
+actual fun defaultLiquidGlassEnabled(): Boolean = false

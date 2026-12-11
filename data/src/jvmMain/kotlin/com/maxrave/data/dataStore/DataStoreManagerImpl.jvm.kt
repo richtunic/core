@@ -71,3 +71,5 @@ internal class ReadsWaitForWritesStorage<T>(
         }
     }
 }
+
+actual fun defaultLiquidGlassEnabled(): Boolean = false

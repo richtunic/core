@@ -13,3 +13,5 @@ actual fun createDataStoreInstance(): DataStore<Preferences> =
 // Closable like the settings file: an in-process restart creates these stores again, and DataStore
 // refuses a second instance on a file while the first one's scope is still alive.
 actual fun createLocalDataStore(name: String): DataStore<Preferences> = createClosableDataStore(appDataDirectory() + "/$name.preferences_pb")
+
+actual fun defaultLiquidGlassEnabled(): Boolean = true

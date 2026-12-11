@@ -1677,7 +1677,7 @@ internal class DataStoreManagerImpl(
     // restarted its DataStore collector at every progress tick.
     private val _enableLiquidGlass =
         settingsDataStore.data.map { preferences ->
-            preferences[LIQUID_GLASS] ?: FALSE
+            preferences[LIQUID_GLASS] ?: if (defaultLiquidGlassEnabled()) TRUE else FALSE
         }
 
     override val enableLiquidGlass: Flow<String>
@@ -2089,3 +2089,5 @@ expect fun createDataStoreInstance(): DataStore<Preferences>
  * Koin single.
  */
 expect fun createLocalDataStore(name: String): DataStore<Preferences>
+
+expect fun defaultLiquidGlassEnabled(): Boolean
